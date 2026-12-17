@@ -14,7 +14,8 @@ Each completed task is documented here as evidence of hands-on experience.
 **What was done:**
 - Installed KVM, QEMU, libvirt, virt-manager
 - Created 4 VMs: bastion, web01, storage01, monitor01
-- Configured static IPs on 192.168.122.0/24
+- Fixed addresses on 192.168.122.0/24 through libvirt DHCP reservations (moved to
+  192.168.150.0/24 on Terraform-built VMs in Nov 2026)
 - Set up SSH key authentication with Ed25519 keys
 - Configured SSH ProxyJump through bastion
 

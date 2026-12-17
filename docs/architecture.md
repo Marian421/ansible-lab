@@ -39,7 +39,8 @@ Multi-server infrastructure lab for practicing Linux administration, automation,
                     Prometheus
                          │
                          ├── scrape web01:9100
-                         └── scrape storage01:9100
+                         ├── scrape storage01:9100
+                         └── scrape monitor01:9100
 ```
 
 ## Hosts
