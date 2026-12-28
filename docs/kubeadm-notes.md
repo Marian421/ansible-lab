@@ -53,3 +53,23 @@
   `sudo crictl logs <id> 2>&1 | tail`, or `kubectl -n kube-system logs kube-scheduler-web01 --previous`.
 - Broken YAML (a tab): no container and no mirror pod at all. Only `journalctl -u kubelet` shows it.
 - While the scheduler is down, a new pod stays `Pending` with no Events; running pods keep running.
+
+## Running notely without a registry (S4)
+
+*Summary written by Claude from the S4 practice run (2026-12-28).*
+
+- Copy the image to a node: `docker save notely:v1 | ssh storage01 'sudo ctr -n k8s.io images import -'`.
+  `-n k8s.io` is the containerd namespace the kubelet uses through the CRI; without it the image lands in
+  `default` and Kubernetes can't see it.
+- Every node that can run the pod needs its own copy, until there is a registry (S17).
+
+| Failure | STATUS | What the Events said |
+|---|---|---|
+| image on web01 only, pods scheduled on storage01 | `ImagePullBackOff` | failed to pull `docker.io/library/notely:v1` |
+| imported on storage01 without `-n k8s.io` | `ImagePullBackOff` | same: the kubelet doesn't see it |
+| imported correctly | `CreateContainerConfigError` | has `runAsNonRoot` and image will run as root |
+
+- `runAsNonRoot`: removed from the manifest for now; the image still runs as root. Non-root is S5 work.
+- NodePort: answers on web01 and storage01 with no ufw rule for it. kube-proxy rewrites the destination to a
+  pod IP before routing, so the packet is forwarded, not delivered to the node. In `FORWARD`, Calico's and
+  kube-proxy's chains come before ufw's.

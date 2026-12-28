@@ -12,8 +12,6 @@ spec:
       labels:
         app: notely
     spec:
-      securityContext:
-        runAsNonRoot: true
       containers:
         - name: notely
           image: notely:v1
